@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "type": "trainlog.recommendations",
+  "generatedAt": "2026-01-01T10:00:00Z",
+  "baseRevision": 1,
+  "analysis": {
+    "summary": "Пример новой программы",
+    "observations": [],
+    "recommendations": []
+  },
+  "changes": {
+    "program": {
+      "id": "example",
+      "name": "Пример",
+      "description": "",
+      "goals": "",
+      "start": null,
+      "weeks": 4,
+      "frequency": 2,
+      "guidelines": "",
+      "days": [
+        {
+          "id": "a",
+          "name": "День A",
+          "exercises": [
+            {
+              "id": "row",
+              "name": "Горизонтальная тяга",
+              "primary": [
+                "Спина"
+              ],
+              "secondary": [
+                "Бицепс"
+              ],
+              "sets": 3,
+              "min": 8,
+              "max": 12,
+              "weight": 30,
+              "rir": 3,
+              "rest": 120,
+              "alternatives": [],
+              "notes": ""
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

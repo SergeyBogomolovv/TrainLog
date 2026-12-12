@@ -1,0 +1,16 @@
+.set-grid {
+  display: grid;
+  grid-template-columns: 30px minmax(48px, 1fr) repeat(2, minmax(0, 1.4fr)) 46px;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+.set-grid input {
+  padding: 0 2px;
+  text-align: center;
+  font-weight: 650;
+}
+.checked input {
+  border-color: var(--accent);
+  color: var(--accent);
+}

@@ -1,0 +1,49 @@
+import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/onest";
+import "@fontsource-variable/oswald";
+import "./globals.css";
+import "@/components/sets.css";
+export const metadata: Metadata = {
+  title: "TrainLog — дневник тренировок",
+  description: "Тренировки, прогресс и питание",
+  applicationName: "TrainLog",
+  other: { "apple-mobile-web-app-capable": "yes" },
+  appleWebApp: {
+    capable: true,
+    title: "TrainLog",
+    statusBarStyle: "black-translucent",
+  },
+  icons: {
+    icon: { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+    apple: {
+      url: "/apple-touch-icon.png",
+      sizes: "180x180",
+      type: "image/png",
+    },
+  },
+};
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#101113",
+};
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="ru" suppressHydrationWarning>
+      <body>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(localStorage.theme==='light')document.documentElement.classList.add('light')}catch{}",
+          }}
+        />
+        {children}
+      </body>
+    </html>
+  );
+}

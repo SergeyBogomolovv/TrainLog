@@ -1,0 +1,34 @@
+x-logging: &logging
+  driver: local
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  db:
+    logging: *logging
+    command: ["postgres", "-c", "shared_buffers=64MB", "-c", "max_connections=30", "-c", "max_wal_size=256MB"]
+    shm_size: 128mb
+  migrate:
+    build: !reset null
+    image: trainlog-migrate:latest
+    pull_policy: never
+    logging: *logging
+    security_opt: ["no-new-privileges:true"]
+  web:
+    build: !reset null
+    image: trainlog-web:latest
+    pull_policy: never
+    logging: *logging
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    environment:
+      NODE_OPTIONS: "--max-old-space-size=320"
+      MALLOC_ARENA_MAX: "2"
+      NEXT_TELEMETRY_DISABLED: "1"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/auth').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 60s
+      timeout: 8s
+      retries: 3
+      start_period: 15s

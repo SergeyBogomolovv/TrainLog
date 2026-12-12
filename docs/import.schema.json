@@ -1,0 +1,399 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "type": {
+      "$ref": "#/$defs/__schema1"
+    },
+    "generatedAt": {
+      "$ref": "#/$defs/__schema2"
+    },
+    "baseRevision": {
+      "$ref": "#/$defs/__schema3"
+    },
+    "analysis": {
+      "$ref": "#/$defs/__schema4"
+    },
+    "changes": {
+      "$ref": "#/$defs/__schema6"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "type",
+    "generatedAt",
+    "baseRevision",
+    "changes"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "number",
+      "const": 1
+    },
+    "__schema1": {
+      "type": "string",
+      "const": "trainlog.recommendations"
+    },
+    "__schema2": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+    },
+    "__schema3": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "__schema4": {
+      "type": "object",
+      "properties": {
+        "summary": {
+          "$ref": "#/$defs/__schema5"
+        },
+        "observations": {
+          "maxItems": 50,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema5"
+          }
+        },
+        "recommendations": {
+          "maxItems": 50,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema5"
+          }
+        }
+      },
+      "required": [
+        "summary",
+        "observations",
+        "recommendations"
+      ],
+      "additionalProperties": false
+    },
+    "__schema5": {
+      "type": "string",
+      "maxLength": 3000
+    },
+    "__schema6": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "type": "object",
+          "properties": {
+            "age": {
+              "maximum": 130,
+              "$ref": "#/$defs/__schema3"
+            },
+            "height": {
+              "$ref": "#/$defs/__schema7"
+            },
+            "weight": {
+              "$ref": "#/$defs/__schema7"
+            },
+            "experience": {
+              "$ref": "#/$defs/__schema5"
+            },
+            "preferences": {
+              "$ref": "#/$defs/__schema5"
+            },
+            "steps": {
+              "$ref": "#/$defs/__schema7"
+            },
+            "sleep": {
+              "$ref": "#/$defs/__schema5"
+            },
+            "frequency": {
+              "$ref": "#/$defs/__schema5"
+            },
+            "duration": {
+              "$ref": "#/$defs/__schema5"
+            }
+          },
+          "additionalProperties": false
+        },
+        "goals": {
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema8"
+          }
+        },
+        "nutritionTargets": {
+          "type": "object",
+          "properties": {
+            "kcal": {
+              "$ref": "#/$defs/__schema7"
+            },
+            "protein": {
+              "$ref": "#/$defs/__schema7"
+            },
+            "fat": {
+              "$ref": "#/$defs/__schema7"
+            },
+            "carbs": {
+              "$ref": "#/$defs/__schema7"
+            },
+            "fiber": {
+              "$ref": "#/$defs/__schema7"
+            },
+            "fiberMax": {
+              "$ref": "#/$defs/__schema7"
+            }
+          },
+          "additionalProperties": false
+        },
+        "trainingGuidelines": {
+          "$ref": "#/$defs/__schema10"
+        },
+        "recoveryGuidelines": {
+          "$ref": "#/$defs/__schema10"
+        },
+        "program": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/__schema11"
+            },
+            "name": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "description": {
+              "$ref": "#/$defs/__schema5"
+            },
+            "goals": {
+              "$ref": "#/$defs/__schema5"
+            },
+            "start": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "weeks": {
+              "maximum": 520,
+              "$ref": "#/$defs/__schema3"
+            },
+            "frequency": {
+              "maximum": 14,
+              "$ref": "#/$defs/__schema3"
+            },
+            "guidelines": {
+              "$ref": "#/$defs/__schema5"
+            },
+            "days": {
+              "minItems": 1,
+              "maxItems": 40,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema12"
+              }
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "description",
+            "goals",
+            "start",
+            "weeks",
+            "frequency",
+            "guidelines",
+            "days"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "__schema7": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "__schema8": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/__schema9"
+        },
+        "target": {
+          "$ref": "#/$defs/__schema7"
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 30
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "__schema9": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "__schema10": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "$ref": "#/$defs/__schema5"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "__schema11": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,80}$"
+    },
+    "__schema12": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/__schema11"
+        },
+        "name": {
+          "$ref": "#/$defs/__schema9"
+        },
+        "exercises": {
+          "minItems": 1,
+          "maxItems": 60,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema13"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "exercises"
+      ],
+      "additionalProperties": false
+    },
+    "__schema13": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/__schema11"
+        },
+        "name": {
+          "$ref": "#/$defs/__schema9"
+        },
+        "primary": {
+          "$ref": "#/$defs/__schema14"
+        },
+        "secondary": {
+          "$ref": "#/$defs/__schema14"
+        },
+        "sets": {
+          "$ref": "#/$defs/__schema15"
+        },
+        "min": {
+          "$ref": "#/$defs/__schema16"
+        },
+        "max": {
+          "$ref": "#/$defs/__schema17"
+        },
+        "weight": {
+          "$ref": "#/$defs/__schema18"
+        },
+        "weightMax": {
+          "$ref": "#/$defs/__schema19"
+        },
+        "rir": {
+          "$ref": "#/$defs/__schema20"
+        },
+        "rest": {
+          "$ref": "#/$defs/__schema21"
+        },
+        "alternatives": {
+          "$ref": "#/$defs/__schema14"
+        },
+        "notes": {
+          "$ref": "#/$defs/__schema5"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "primary",
+        "secondary",
+        "sets",
+        "min",
+        "max",
+        "weight",
+        "rir",
+        "rest",
+        "alternatives",
+        "notes"
+      ],
+      "additionalProperties": false
+    },
+    "__schema14": {
+      "maxItems": 50,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema9"
+      }
+    },
+    "__schema15": {
+      "maximum": 30,
+      "$ref": "#/$defs/__schema3"
+    },
+    "__schema16": {
+      "maximum": 999,
+      "$ref": "#/$defs/__schema3"
+    },
+    "__schema17": {
+      "maximum": 999,
+      "$ref": "#/$defs/__schema3"
+    },
+    "__schema18": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/__schema7"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "__schema19": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/__schema7"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "__schema20": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "__schema21": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3600
+    }
+  }
+}

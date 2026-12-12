@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.webp binary
+*.png binary
+# Keep the exact checksum of SQL already applied by Prisma.
+prisma/migrations/**/migration.sql -text whitespace=cr-at-eol

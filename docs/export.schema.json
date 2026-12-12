@@ -1,0 +1,1038 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "profile": {
+      "type": "object",
+      "properties": {
+        "age": {
+          "maximum": 130,
+          "$ref": "#/$defs/__schema0"
+        },
+        "height": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "weight": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "experience": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "preferences": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "steps": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "sleep": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "frequency": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "duration": {
+          "$ref": "#/$defs/__schema2"
+        }
+      },
+      "additionalProperties": false
+    },
+    "goals": {
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema3"
+      }
+    },
+    "nutritionTargets": {
+      "type": "object",
+      "properties": {
+        "kcal": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "protein": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "fat": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "carbs": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "fiber": {
+          "$ref": "#/$defs/__schema5"
+        },
+        "fiberMax": {
+          "$ref": "#/$defs/__schema1"
+        }
+      },
+      "additionalProperties": false
+    },
+    "trainingGuidelines": {
+      "$ref": "#/$defs/__schema6"
+    },
+    "recoveryGuidelines": {
+      "$ref": "#/$defs/__schema6"
+    },
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "type": {
+      "type": "string",
+      "const": "trainlog.export"
+    },
+    "exportedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+    },
+    "baseRevision": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "period": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/__schema7"
+        },
+        "to": {
+          "$ref": "#/$defs/__schema8"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "additionalProperties": false
+    },
+    "units": {
+      "type": "object",
+      "properties": {
+        "weight": {
+          "type": "string",
+          "const": "kg"
+        },
+        "measurements": {
+          "type": "string",
+          "const": "cm"
+        },
+        "energy": {
+          "type": "string",
+          "const": "kcal"
+        }
+      },
+      "required": [
+        "weight",
+        "measurements",
+        "energy"
+      ],
+      "additionalProperties": false
+    },
+    "activeProgram": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/__schema9"
+            },
+            "name": {
+              "$ref": "#/$defs/__schema4"
+            },
+            "description": {
+              "$ref": "#/$defs/__schema2"
+            },
+            "goals": {
+              "$ref": "#/$defs/__schema2"
+            },
+            "start": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "weeks": {
+              "maximum": 520,
+              "$ref": "#/$defs/__schema0"
+            },
+            "frequency": {
+              "maximum": 14,
+              "$ref": "#/$defs/__schema0"
+            },
+            "guidelines": {
+              "$ref": "#/$defs/__schema2"
+            },
+            "days": {
+              "minItems": 1,
+              "maxItems": 40,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema10"
+              }
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "description",
+            "goals",
+            "start",
+            "weeks",
+            "frequency",
+            "guidelines",
+            "days"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "analysis": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "$ref": "#/$defs/__schema2"
+            },
+            "observations": {
+              "maxItems": 50,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema2"
+              }
+            },
+            "recommendations": {
+              "maxItems": 50,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema2"
+              }
+            }
+          },
+          "required": [
+            "summary",
+            "observations",
+            "recommendations"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "workouts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/__schema9"
+          },
+          "version": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "programId": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/__schema9"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dayId": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/__schema9"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+          },
+          "finishedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "$ref": "#/$defs/__schema4"
+              },
+              "comment": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "exercises": {
+                "maxItems": 80,
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/__schema20"
+                }
+              }
+            },
+            "required": [
+              "name",
+              "comment",
+              "exercises"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "date",
+          "programId",
+          "dayId",
+          "startedAt",
+          "finishedAt",
+          "data"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "bodyMeasurements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "$ref": "#/$defs/__schema27"
+          },
+          "measurements": {
+            "anyOf": [
+              {
+                "type": "object",
+                "propertyNames": {
+                  "$ref": "#/$defs/__schema4"
+                },
+                "additionalProperties": {
+                  "exclusiveMinimum": 0,
+                  "$ref": "#/$defs/__schema1"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "date",
+          "measurements"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "nutritionLogs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "$ref": "#/$defs/__schema27"
+          },
+          "nutrition": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kcal": {
+                    "$ref": "#/$defs/__schema1"
+                  },
+                  "protein": {
+                    "$ref": "#/$defs/__schema1"
+                  },
+                  "fat": {
+                    "$ref": "#/$defs/__schema1"
+                  },
+                  "carbs": {
+                    "$ref": "#/$defs/__schema1"
+                  },
+                  "fiber": {
+                    "$ref": "#/$defs/__schema5"
+                  }
+                },
+                "required": [
+                  "kcal",
+                  "protein",
+                  "fat",
+                  "carbs"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "date",
+          "nutrition"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "recoveryLogs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "$ref": "#/$defs/__schema27"
+          },
+          "recovery": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "sleep": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 24
+                  },
+                  "steps": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 300000
+                  },
+                  "stress": {
+                    "maximum": 10,
+                    "$ref": "#/$defs/__schema0"
+                  },
+                  "energy": {
+                    "maximum": 10,
+                    "$ref": "#/$defs/__schema0"
+                  },
+                  "feeling": {
+                    "$ref": "#/$defs/__schema2"
+                  },
+                  "notes": {
+                    "$ref": "#/$defs/__schema2"
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "date",
+          "recovery"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "workoutFrequency": {
+          "type": "object",
+          "properties": {
+            "total": {
+              "$ref": "#/$defs/__schema28"
+            },
+            "perWeek": {
+              "$ref": "#/$defs/__schema28"
+            },
+            "averageMinutes": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema28"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "workingSets": {
+              "$ref": "#/$defs/__schema28"
+            },
+            "programWorkouts": {
+              "$ref": "#/$defs/__schema28"
+            },
+            "plannedSets": {
+              "$ref": "#/$defs/__schema28"
+            },
+            "completedPlannedSets": {
+              "$ref": "#/$defs/__schema28"
+            },
+            "adherencePercent": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema28"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "total",
+            "perWeek",
+            "averageMinutes",
+            "workingSets",
+            "programWorkouts",
+            "plannedSets",
+            "completedPlannedSets",
+            "adherencePercent"
+          ],
+          "additionalProperties": false
+        },
+        "bodyWeightTrend": {
+          "$ref": "#/$defs/__schema29"
+        },
+        "measurementsTrend": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/__schema29"
+          }
+        },
+        "exerciseProgress": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "date": {
+                      "$ref": "#/$defs/__schema30"
+                    },
+                    "weight": {
+                      "$ref": "#/$defs/__schema28"
+                    },
+                    "reps": {
+                      "$ref": "#/$defs/__schema28"
+                    },
+                    "sets": {
+                      "$ref": "#/$defs/__schema28"
+                    },
+                    "totalReps": {
+                      "$ref": "#/$defs/__schema28"
+                    },
+                    "volume": {
+                      "$ref": "#/$defs/__schema28"
+                    }
+                  },
+                  "required": [
+                    "date",
+                    "weight",
+                    "reps",
+                    "sets",
+                    "totalReps",
+                    "volume"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "points"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "muscleGroupVolume": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "direct": {
+                "$ref": "#/$defs/__schema28"
+              },
+              "indirect": {
+                "$ref": "#/$defs/__schema28"
+              },
+              "directKg": {
+                "$ref": "#/$defs/__schema28"
+              },
+              "indirectKg": {
+                "$ref": "#/$defs/__schema28"
+              }
+            },
+            "required": [
+              "name",
+              "direct",
+              "indirect",
+              "directKg",
+              "indirectKg"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "nutritionAverages": {
+          "$ref": "#/$defs/__schema31"
+        },
+        "recoveryAverages": {
+          "$ref": "#/$defs/__schema31"
+        },
+        "dataCompleteness": {
+          "type": "object",
+          "properties": {
+            "days": {
+              "$ref": "#/$defs/__schema28"
+            },
+            "nutritionDays": {
+              "$ref": "#/$defs/__schema28"
+            },
+            "recoveryDays": {
+              "$ref": "#/$defs/__schema28"
+            },
+            "measurementDays": {
+              "$ref": "#/$defs/__schema28"
+            },
+            "weightDays": {
+              "$ref": "#/$defs/__schema28"
+            }
+          },
+          "required": [
+            "days",
+            "nutritionDays",
+            "recoveryDays",
+            "measurementDays",
+            "weightDays"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "workoutFrequency",
+        "bodyWeightTrend",
+        "measurementsTrend",
+        "exerciseProgress",
+        "muscleGroupVolume",
+        "nutritionAverages",
+        "recoveryAverages",
+        "dataCompleteness"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "profile",
+    "goals",
+    "nutritionTargets",
+    "trainingGuidelines",
+    "recoveryGuidelines",
+    "schemaVersion",
+    "type",
+    "exportedAt",
+    "baseRevision",
+    "period",
+    "units",
+    "activeProgram",
+    "analysis",
+    "workouts",
+    "bodyMeasurements",
+    "nutritionLogs",
+    "recoveryLogs",
+    "summary"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "__schema1": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "__schema2": {
+      "type": "string",
+      "maxLength": 3000
+    },
+    "__schema3": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/__schema4"
+        },
+        "target": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 30
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "__schema4": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "__schema5": {
+      "$ref": "#/$defs/__schema1"
+    },
+    "__schema6": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "$ref": "#/$defs/__schema2"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "__schema7": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+    },
+    "__schema8": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+    },
+    "__schema9": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,80}$"
+    },
+    "__schema10": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/__schema9"
+        },
+        "name": {
+          "$ref": "#/$defs/__schema4"
+        },
+        "exercises": {
+          "minItems": 1,
+          "maxItems": 60,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema11"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "exercises"
+      ],
+      "additionalProperties": false
+    },
+    "__schema11": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/__schema9"
+        },
+        "name": {
+          "$ref": "#/$defs/__schema4"
+        },
+        "primary": {
+          "$ref": "#/$defs/__schema12"
+        },
+        "secondary": {
+          "$ref": "#/$defs/__schema12"
+        },
+        "sets": {
+          "$ref": "#/$defs/__schema13"
+        },
+        "min": {
+          "$ref": "#/$defs/__schema14"
+        },
+        "max": {
+          "$ref": "#/$defs/__schema15"
+        },
+        "weight": {
+          "$ref": "#/$defs/__schema16"
+        },
+        "weightMax": {
+          "$ref": "#/$defs/__schema17"
+        },
+        "rir": {
+          "$ref": "#/$defs/__schema18"
+        },
+        "rest": {
+          "$ref": "#/$defs/__schema19"
+        },
+        "alternatives": {
+          "$ref": "#/$defs/__schema12"
+        },
+        "notes": {
+          "$ref": "#/$defs/__schema2"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "primary",
+        "secondary",
+        "sets",
+        "min",
+        "max",
+        "weight",
+        "rir",
+        "rest",
+        "alternatives",
+        "notes"
+      ],
+      "additionalProperties": false
+    },
+    "__schema12": {
+      "maxItems": 50,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema4"
+      }
+    },
+    "__schema13": {
+      "maximum": 30,
+      "$ref": "#/$defs/__schema0"
+    },
+    "__schema14": {
+      "maximum": 999,
+      "$ref": "#/$defs/__schema0"
+    },
+    "__schema15": {
+      "maximum": 999,
+      "$ref": "#/$defs/__schema0"
+    },
+    "__schema16": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/__schema1"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "__schema17": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/__schema1"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "__schema18": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "__schema19": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3600
+    },
+    "__schema20": {
+      "type": "object",
+      "properties": {
+        "plan": {
+          "$ref": "#/$defs/__schema11"
+        },
+        "extra": {
+          "type": "boolean"
+        },
+        "skipped": {
+          "type": "boolean"
+        },
+        "sets": {
+          "maxItems": 60,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema21"
+          }
+        }
+      },
+      "required": [
+        "plan",
+        "skipped",
+        "sets"
+      ],
+      "additionalProperties": false
+    },
+    "__schema21": {
+      "type": "object",
+      "properties": {
+        "weight": {
+          "$ref": "#/$defs/__schema22"
+        },
+        "reps": {
+          "$ref": "#/$defs/__schema23"
+        },
+        "rir": {
+          "$ref": "#/$defs/__schema24"
+        },
+        "warmup": {
+          "$ref": "#/$defs/__schema25"
+        },
+        "done": {
+          "$ref": "#/$defs/__schema26"
+        },
+        "comment": {
+          "$ref": "#/$defs/__schema2"
+        }
+      },
+      "required": [
+        "weight",
+        "reps",
+        "rir",
+        "warmup",
+        "done",
+        "comment"
+      ],
+      "additionalProperties": false
+    },
+    "__schema22": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/__schema1"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "__schema23": {
+      "anyOf": [
+        {
+          "maximum": 999,
+          "$ref": "#/$defs/__schema0"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "__schema24": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "__schema25": {
+      "type": "boolean"
+    },
+    "__schema26": {
+      "type": "boolean"
+    },
+    "__schema27": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+    },
+    "__schema28": {
+      "type": "number"
+    },
+    "__schema29": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "$ref": "#/$defs/__schema30"
+          },
+          "value": {
+            "$ref": "#/$defs/__schema28"
+          },
+          "average": {
+            "$ref": "#/$defs/__schema28"
+          }
+        },
+        "required": [
+          "date",
+          "value",
+          "average"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "__schema30": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+    },
+    "__schema31": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/__schema28"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    }
+  }
+}

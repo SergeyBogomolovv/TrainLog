@@ -1,0 +1,25 @@
+{
+	servers {
+		protocols h1 h2
+	}
+}
+
+train.grekassoq.space {
+	tls {
+		issuer acme {
+			dir https://acme-v02.api.letsencrypt.org/directory
+		}
+	}
+	encode gzip
+	header {
+		-Server
+		Strict-Transport-Security "max-age=15552000"
+		Permissions-Policy "geolocation=(), microphone=()"
+	}
+	request_body {
+		max_size 13MB
+	}
+	reverse_proxy 127.0.0.1:3000 {
+		header_up X-Real-IP {remote_host}
+	}
+}

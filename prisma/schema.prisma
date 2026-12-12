@@ -1,0 +1,131 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+  diary         Diary?
+}
+
+model Session {
+  id        String   @id
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+}
+
+model Attempt {
+  key     String   @id
+  count   Int
+  expires DateTime
+}
+
+model Diary {
+  userId   String    @id
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  revision Int       @default(1)
+  settings Json
+  versions Version[]
+  workouts Workout[]
+  days     Day[]
+  photos   Photo[]
+}
+
+model Version {
+  id        String   @id @default(uuid())
+  userId    String
+  diary     Diary    @relation(fields: [userId], references: [userId], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  revision  Int
+  source    String
+  snapshot  Json
+  digest    String?
+
+  @@unique([userId, revision])
+  @@unique([userId, digest])
+}
+
+model Workout {
+  id         String    @id @default(uuid())
+  userId     String
+  diary      Diary     @relation(fields: [userId], references: [userId], onDelete: Cascade)
+  startedAt  DateTime  @default(now())
+  finishedAt DateTime?
+  date       String
+  programId  String?
+  dayId      String?
+  version    Int       @default(1)
+  data       Json
+
+  @@index([userId, finishedAt])
+}
+
+model Day {
+  userId       String
+  diary        Diary  @relation(fields: [userId], references: [userId], onDelete: Cascade)
+  date         String
+  measurements Json?
+  nutrition    Json?
+  recovery     Json?
+
+  @@id([userId, date])
+}
+
+model Photo {
+  id     String @id @default(uuid())
+  userId String
+  diary  Diary  @relation(fields: [userId], references: [userId], onDelete: Cascade)
+  date   String
+
+  @@index([userId, date])
+}
