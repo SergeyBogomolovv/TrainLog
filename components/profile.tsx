@@ -266,7 +266,7 @@ function Exchange() {
         <option value="custom">Свой период</option>
       </select>
       {range === "custom" && (
-        <div className="grid2">
+        <div className="grid2 date-range">
           <Field title="От" type="date" value={from} on={start} />
           <Field title="До" type="date" value={to} on={end} />
         </div>

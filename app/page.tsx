@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   House,
   Dumbbell,
@@ -151,6 +151,7 @@ function Auth({ reload }: { reload: () => Promise<void> }) {
 const pages = ["Главная", "Тренировки", "Прогресс", "Питание", "Профиль"];
 const icons = [House, Dumbbell, ChartNoAxesCombined, Utensils, UserRound];
 export default function Page() {
+  const scrollArea = useRef<HTMLDivElement>(null);
   const [state, set] = useState<State | null>(),
     [page, change] = useState(0),
     [editing, edit] = useState(""),
@@ -200,7 +201,7 @@ export default function Page() {
     change(p);
     notify("");
     edit("");
-    window.scrollTo(0, 0);
+    scrollArea.current?.scrollTo(0, 0);
   }
   async function run(action: Command) {
     try {
@@ -228,45 +229,49 @@ export default function Page() {
   const Screen = [Home, Training, Progress, Nutrition, Profile][page];
   return (
     <Context.Provider value={{ state, run, go, reload, notify, edit, logout }}>
-      <div className="shell">
-        {active ? (
+      {active ? (
+        <div className="shell session-shell">
           <Session key={active.id} workout={active} />
-        ) : (
-          <>
-            <header className="top row">
-              <Logo />
-              <div className="flex items-center gap-3">
-                <Theme />
-                <button
-                  className="avatar"
-                  onClick={() => go(4)}
-                  aria-label="Профиль"
-                >
-                  {state.name[0].toUpperCase()}
-                </button>
-              </div>
-            </header>
-            <main className="stack pb-8">
-              <Screen />
-            </main>
-            <nav>
-              {pages.map((p, i) => {
-                const Icon = icons[i];
-                return (
+        </div>
+      ) : (
+        <div className="app-frame">
+          <div className="page-scroll" ref={scrollArea}>
+            <div className="shell">
+              <header className="top row">
+                <Logo />
+                <div className="flex items-center gap-3">
+                  <Theme />
                   <button
-                    key={p}
-                    aria-current={page === i ? "page" : undefined}
-                    onClick={() => go(i)}
+                    className="avatar"
+                    onClick={() => go(4)}
+                    aria-label="Профиль"
                   >
-                    <Icon />
-                    {p}
+                    {state.name[0].toUpperCase()}
                   </button>
-                );
-              })}
-            </nav>
-          </>
-        )}
-      </div>
+                </div>
+              </header>
+              <main className="stack pb-8">
+                <Screen />
+              </main>
+            </div>
+          </div>
+          <nav aria-label="Основные разделы">
+            {pages.map((p, i) => {
+              const Icon = icons[i];
+              return (
+                <button
+                  key={p}
+                  aria-current={page === i ? "page" : undefined}
+                  onClick={() => go(i)}
+                >
+                  <Icon />
+                  {p}
+                </button>
+              );
+            })}
+          </nav>
+        </div>
+      )}
       {toast && (
         <div role="status" className="toast" onClick={() => notify("")}>
           {toast}

@@ -130,6 +130,10 @@ export function Field({
       {title}
       {type === "area" ? (
         <textarea {...props} />
+      ) : type === "date" ? (
+        <span className="date-field">
+          <input type="date" {...props} />
+        </span>
       ) : (
         <input
           type={type}

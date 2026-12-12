@@ -154,7 +154,7 @@ function Chart({
   if (!points.length)
     return <p className="dim">Добавьте запись, чтобы увидеть динамику.</p>;
   return (
-    <div className="h-60 min-w-0 text-xs">
+    <div className="h-60 w-full min-w-0 overflow-clip text-xs [contain:inline-size]">
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={points} margin={{ top: 10, right: 12 }}>
           <CartesianGrid stroke="var(--line)" vertical={false} />
