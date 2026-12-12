@@ -39,6 +39,7 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html:
+              "if(navigator.standalone)document.documentElement.classList.add('ios-standalone');" +
               "try{if(localStorage.theme==='light')document.documentElement.classList.add('light')}catch{}",
           }}
         />
