@@ -144,40 +144,53 @@
   }
 }
 @layer components {
-  /* The native iOS date editor can add its padding outside its assigned width. */
+  /* The native picker owns interaction. The visible value uses normal text metrics. */
   .date-field {
+    position: relative;
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 8px;
     height: 48px;
     min-width: 0;
     padding-inline: 12px;
     border: 1px solid var(--line);
     border-radius: 12px;
     background: var(--base);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.25;
+  }
+  .date-field svg {
+    color: var(--dim);
+    width: 18px;
+    height: 18px;
   }
   .date-field input[type="date"] {
-    display: block;
-    flex: 1 1 0%;
-    min-inline-size: 0;
-    max-inline-size: 100%;
+    position: absolute;
+    inset: 0;
+    width: 100%;
     height: 100%;
     margin: 0;
     padding: 0;
     border: 0;
-    outline: none;
-    background: transparent;
-    -webkit-appearance: none;
-    appearance: none;
+    opacity: 0;
+    cursor: pointer;
   }
-  .date-field input::-webkit-date-and-time-value {
-    min-width: 0;
-    text-align: left;
+  .date-field input::-webkit-calendar-picker-indicator {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
   }
   .date-field:focus-within {
     outline: 2px solid var(--accent);
     outline-offset: 1px;
   }
-  @media (max-width: 420px) {
+  @media (max-width: 480px) {
     .grid2.date-range {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -295,10 +308,8 @@
   /* Only the page scrolls. The tab bar stays in the last viewport row. */
   html:has(.app-frame),
   body:has(.app-frame) {
-    height: 100%;
     overflow: hidden;
     overscroll-behavior: none;
-    background: var(--panel);
   }
   .app-frame {
     display: grid;
@@ -404,7 +415,6 @@
     justify-content: center;
     z-index: 20;
     border-top: 1px solid var(--line);
-    padding-bottom: env(safe-area-inset-bottom);
   }
   nav button {
     flex: 1;
@@ -414,7 +424,8 @@
     flex-direction: column;
     align-items: center;
     gap: 5px;
-    padding: 13px 0;
+    padding: 11px 0 max(14px, env(safe-area-inset-bottom));
+    line-height: 1.2;
     font-size: clamp(10px, 2.7vw, 13px);
     color: var(--dim);
     font-weight: 550;
@@ -446,7 +457,7 @@
     background: var(--panel);
     border: 1px solid var(--line);
     border-radius: 24px 24px 0 0;
-    padding: 4px 18px calc(24px + env(safe-area-inset-bottom));
+    padding: 0 18px calc(24px + env(safe-area-inset-bottom));
   }
   .sheet input,
   .sheet select,
@@ -563,17 +574,6 @@
     }
   }
   @media (display-mode: standalone) {
-    .app-frame {
-      height: 100%;
-    }
-    body::before {
-      content: "";
-      background: #101113;
-      position: fixed;
-      inset: 0 0 auto;
-      height: env(safe-area-inset-top);
-      z-index: 60;
-    }
     .shell {
       padding-left: max(14px, env(safe-area-inset-left));
       padding-right: max(14px, env(safe-area-inset-right));

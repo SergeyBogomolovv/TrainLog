@@ -7,11 +7,11 @@ export const metadata: Metadata = {
   title: "TrainLog — дневник тренировок",
   description: "Тренировки, прогресс и питание",
   applicationName: "TrainLog",
-  other: { "apple-mobile-web-app-capable": "yes" },
-  appleWebApp: {
-    capable: true,
-    title: "TrainLog",
-    statusBarStyle: "black-translucent",
+  // Let iOS own the status bar. Next's appleWebApp option also emits a style tag.
+  other: {
+    "mobile-web-app-capable": "yes",
+    "apple-mobile-web-app-capable": "yes",
+    "apple-mobile-web-app-title": "TrainLog",
   },
   icons: {
     icon: { url: "/icon-192.png", sizes: "192x192", type: "image/png" },

@@ -265,7 +265,7 @@ export default function Page() {
                   onClick={() => go(i)}
                 >
                   <Icon />
-                  {p}
+                    <span>{p}</span>
                 </button>
               );
             })}

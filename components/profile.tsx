@@ -186,6 +186,17 @@ function Personal({ close }: { close: () => void }) {
     </Sheet>
   );
 }
+function settingsDiff(a: Settings, b: Settings) {
+  const { activeId: oldId, ...before } = a;
+  const { activeId: newId, ...after } = b;
+  const changes = differences(before, after);
+  if (oldId !== newId) {
+    const active = (s: Settings) =>
+      s.programs.find((p) => p.id === s.activeId)?.name ?? "Без программы";
+    changes.unshift(labels.activeId + "\n" + active(a) + " → " + active(b));
+  }
+  return changes;
+}
 function differences(a: unknown, b: unknown, path = ""): string[] {
   if (JSON.stringify(a) === JSON.stringify(b)) return [];
   if (a && b && typeof a === "object" && typeof b === "object") {
@@ -309,7 +320,7 @@ function Exchange() {
                 revision: state.revision,
                 action: { op: "preview", file },
               });
-              show({ file, diff: differences(state.settings, r.preview) });
+              show({ file, diff: settingsDiff(state.settings, r.preview) });
             } catch (e) {
               notify(
                 e instanceof SyntaxError ? "Некорректный JSON" : message(e),
@@ -362,7 +373,7 @@ export function Profile() {
         revision: state.revision,
         action: { op: "version", id },
       });
-      view({ id, revision, diff: differences(state.settings, r.snapshot) });
+      view({ id, revision, diff: settingsDiff(state.settings, r.snapshot) });
     } catch (e) {
       window.alert(message(e));
     }

@@ -1,7 +1,15 @@
 "use client";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { X, ArrowUp, ArrowDown, Trash2, Sun, Moon } from "lucide-react";
+import {
+  X,
+  ArrowUp,
+  ArrowDown,
+  Trash2,
+  Sun,
+  Moon,
+  CalendarDays,
+} from "lucide-react";
 import { Button } from "./ui/button";
 import type { State, Command } from "@/lib/model";
 export class HttpError extends Error {
@@ -132,6 +140,10 @@ export function Field({
         <textarea {...props} />
       ) : type === "date" ? (
         <span className="date-field">
+          <span aria-hidden="true">
+            {value ? fmt(String(value), true) : "Выбрать дату"}
+          </span>
+          <CalendarDays aria-hidden="true" />
           <input type="date" {...props} />
         </span>
       ) : (

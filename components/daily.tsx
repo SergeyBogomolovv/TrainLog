@@ -120,7 +120,7 @@ function RecordForm({
         })}
       </div>
       {kind === "measurements" && (
-        <div className="row items-end">
+        <div className="row items-end [&>label]:flex-1">
           <Field
             title="Свой замер"
             hint="Например, шея"
@@ -446,7 +446,7 @@ export function Nutrition() {
           </div>
         ))}
       </div>
-      <h2>История</h2>
+      {state.days.some((d) => d[kind]) && <h2>История</h2>}
       {state.days
         .filter((d) => d[kind])
         .map((d) => (

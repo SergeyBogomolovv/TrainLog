@@ -23,6 +23,12 @@ for (const engine of [webkit, chromium]) {
       p.locator('meta[name="' + key + '"]').getAttribute("content");
     assert.equal(await meta("apple-mobile-web-app-capable"), "yes");
     assert.equal(await meta("apple-mobile-web-app-title"), "TrainLog");
+    assert.equal(
+      await p
+        .locator('meta[name="apple-mobile-web-app-status-bar-style"]')
+        .count(),
+      0,
+    );
     assert.match(await meta("viewport"), /viewport-fit=cover/);
     const resource = async (rel) => {
       const path = await p

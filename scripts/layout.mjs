@@ -9,6 +9,8 @@ const sizes = [
   [390, 844],
   [320, 568],
   [430, 932],
+  [440, 956],
+  [440, 894],
   [844, 390],
   [1280, 800],
 ];
@@ -64,7 +66,8 @@ for (const engine of [webkit, chromium]) {
           for (const [k, n] of Object.entries({
             left: sides,
             right: sides,
-            top: w >= 375 && w < 500 ? 52 : 0,
+            top:
+              w === 440 ? (h === 956 ? 62 : 0) : w >= 375 && w < 500 ? 52 : 0,
             bottom: sides ? 21 : w >= 375 && w < 500 ? 34 : 0,
           }))
             document.documentElement.style.setProperty("--test-" + k, n + "px");
@@ -120,6 +123,28 @@ for (const engine of [webkit, chromium]) {
               box.right > field.right + 1
             )
               errors.push("date outside label");
+            const frame = el.closest(".date-field");
+            const bounds = rect(frame);
+            for (const part of frame.querySelectorAll("span,svg")) {
+              const child = rect(part);
+              if (
+                Math.abs(
+                  (child.top + child.bottom - bounds.top - bounds.bottom) / 2,
+                ) > 1
+              )
+                errors.push("date not centered");
+              if (
+                child.height > 26 ||
+                child.left < bounds.left ||
+                child.right > bounds.right
+              )
+                errors.push("wrapped or overflowing date");
+            }
+            if (
+              Math.abs(box.width - bounds.width) > 2 ||
+              Math.abs(box.height - bounds.height) > 2
+            )
+              errors.push("native date picker misses part of field");
           }
         }
         if (root !== document) {
@@ -133,12 +158,28 @@ for (const engine of [webkit, chromium]) {
         }
         if (nav && root === document) {
           const before = scroller.scrollTop;
+          const inset = parseFloat(
+            getComputedStyle(document.documentElement).getPropertyValue(
+              "--test-bottom",
+            ),
+          );
           for (const y of [0, scroller.scrollHeight]) {
             scroller.scrollTop = y;
             if (Math.abs(rect(nav).bottom - innerHeight) > 1)
               errors.push(
                 "nav bottom " + rect(nav).bottom + " / " + innerHeight,
               );
+            for (const button of nav.querySelectorAll("button")) {
+              const label = rect(button.querySelector("span"));
+              const gap = innerHeight - label.bottom;
+              if (Math.abs(gap - Math.max(14, inset)) > 1)
+                errors.push("unexpected space below navigation label: " + gap);
+              if (
+                rect(button).height < 44 ||
+                Math.abs(rect(button).bottom - innerHeight) > 1
+              )
+                errors.push("navigation tap area is too small or detached");
+            }
           }
           const last = document.querySelector("main")?.lastElementChild;
           if (last && rect(last).bottom > rect(nav).top + 1)
@@ -152,11 +193,23 @@ for (const engine of [webkit, chromium]) {
       if (
         engine === webkit &&
         (width === 390 ||
+          (width === 440 &&
+            [
+              "profile",
+              "nutrition",
+              "programs-empty",
+              "short-after-scroll",
+            ].includes(screen)) ||
           (width === 320 &&
             ["strength", "measurements", "profile"].includes(screen)))
       )
         await p.screenshot({
-          path: folder + "/" + screen + (width === 320 ? "-320" : "") + ".png",
+          path:
+            folder +
+            "/" +
+            screen +
+            (width === 320 ? "-320" : width === 440 ? "-" + height : "") +
+            ".png",
         });
     }
     await p.setViewportSize({ width: 390, height: 844 });
@@ -182,6 +235,10 @@ for (const engine of [webkit, chromium]) {
     const dateInput = p.locator("input[type=date]");
     await dateInput.fill("2025-11-28");
     assert.equal(await dateInput.inputValue(), "2025-11-28");
+    assert.match(
+      await p.locator(".date-field span").innerText(),
+      /28.*нояб?.*2025/,
+    );
     await dateInput.blur();
     await check("nutrition");
     await click("Добавить запись");
